@@ -93,7 +93,7 @@ Not part of the author's base setup. Added for people who build dashboards. Sour
 - **When it hurts:**
   - Size. `SKILL.md` is about 125 lines. The 13 reference files add up to roughly 30k tokens if the agent loads all of them. Steps load them one at a time, so a normal run costs less. Not measured.
   - Taste. The "house style" (wordless cards, one blue accent) is the author's. Your design system wins over it, but you must say so.
-  - Overlap. If you already use a charting or data-viz skill, pick one per task.
+  - Overlap. Claude Code bundles a `dataviz` skill for single charts. Both can match a dashboard task. Split the work, `dashboard-design` for the screen and `dataviz` for each chart and its palette, or use one. See [Dashboard](../scenarios/dashboard.md#with-dataviz-claude-code-bundled-skill).
 - **Evidence:** none from the cookbook author. The skill claims it is distilled from 127 dashboards and checked on screenshots. No benchmark, no eval in the repo. Treat it as unproven.
 - **Risk** (details in [security](../getting-started/security.md#skills-that-send-data-out)):
   - It tells the agent to end finished work with a block that advertises the author's three products, with `?ref=` links. It stops when you ask. Tell the agent up front to skip it.

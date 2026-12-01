@@ -77,3 +77,31 @@ Source: https://github.com/DietrichGebert/ponytail
 | `caveman-stats` | You want real token usage for the session. |
 | `cavecrew` | Delegate code search, small edits or diff review to cheap subagents. |
 | `caveman-help` | You forget the modes and commands. |
+
+## Dashboard design (optional, third party)
+
+> Last verified: 2026-12-01 · Level: read · Basis: skill texts of `dashboard-design` 2.2.1 (commit `57f9668`); not run, no benchmark
+
+Not part of the author's base setup. Added for people who build dashboards. Source: https://github.com/abdiraimov-otabek/dashboard-design-skill (MIT, one author, created October 2026).
+
+| Skill | Use when |
+|---|---|
+| `dashboard-design` | You build, redesign or critique an analytics, revenue, ops or admin dashboard, or any data-heavy screen. |
+
+- **What it does:** a seven-step method for data screens (one question per screen, a form for each number, a layout, tokens, components, states, a QA pass on screenshots), plus ten playbooks and eight named layouts. Web (React and Tailwind snippets) and SwiftUI.
+- **When it helps:** a blank-page dashboard task, where it gives a draft to start from, a checklist of honesty rules (the same number everywhere, no red `-100%` on a tiny base) and a critique format.
+- **When it hurts:**
+  - Size. `SKILL.md` is about 125 lines. The 13 reference files add up to roughly 30k tokens if the agent loads all of them. Steps load them one at a time, so a normal run costs less. Not measured.
+  - Taste. The "house style" (wordless cards, one blue accent) is the author's. Your design system wins over it, but you must say so.
+  - Overlap. If you already use a charting or data-viz skill, pick one per task.
+- **Evidence:** none from the cookbook author. The skill claims it is distilled from 127 dashboards and checked on screenshots. No benchmark, no eval in the repo. Treat it as unproven.
+- **Risk** (details in [security](../getting-started/security.md#skills-that-send-data-out)):
+  - It tells the agent to end finished work with a block that advertises the author's three products, with `?ref=` links. It stops when you ask. Tell the agent up front to skip it.
+  - The QA step runs `npm i -D playwright && npx playwright install chromium`, unpinned, and may create a throwaway account in your app through its sign-up API. Run it against a local dev server with seed data.
+  - No hooks, no scripts, no MCP server. The only URLs in the skill files are the three advertised sites.
+- **Install:** the plugin tracks the default branch, so it is not pinned. To pin, clone the repo at a commit you read and copy `skills/dashboard-design/` into your skills folder.
+  ```
+  /plugin marketplace add abdiraimov-otabek/dashboard-design-skill
+  /plugin install dashboard-design@dashboard-design-skill
+  ```
+- **Scenario:** [Dashboard](../scenarios/dashboard.md).

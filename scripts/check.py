@@ -9,7 +9,7 @@ import datetime, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LEVELS = {"tested", "read", "web"}
 STATUS = re.compile(r"^> Last verified: (\d{4}-\d{2}-\d{2}) · Level: (\w+) · Basis: .+$", re.M)
-EXEMPT = {ROOT / "README.md", ROOT / "CONTRIBUTING.md"}
+EXEMPT = {ROOT / n for n in ("README.md", "CONTRIBUTING.md", "SCOPE.md", "SECURITY.md")}
 
 
 def slug(heading: str) -> str:
@@ -24,7 +24,7 @@ def main() -> int:
     bad = 0
     today = datetime.date.today()
     for p in sorted(ROOT.rglob("*.md")):
-        if ".git" in p.parts:
+        if ".git" in p.parts or ".github" in p.parts:
             continue
         rel = p.relative_to(ROOT)
         text = p.read_text()

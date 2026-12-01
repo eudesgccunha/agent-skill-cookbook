@@ -12,4 +12,4 @@ labels: enhancement
 
 **What it reads, writes or sends out** (check hooks, scripts and network calls)
 
-Read [SCOPE.md](../blob/develop/SCOPE.md) first. Do not paste a rewritten page. The maintainer writes the change.
+Read [SCOPE.md](https://github.com/eudesgccunha/agent-skill-cookbook/blob/develop/SCOPE.md) first. Do not paste a rewritten page. The maintainer writes the change.

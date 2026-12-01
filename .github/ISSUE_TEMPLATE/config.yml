@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or "which skill for X?"
+    url: https://github.com/eudesgccunha/agent-skill-cookbook/discussions
+    about: Ask in Discussions, not in an issue.
+  - name: Security problem
+    url: https://github.com/eudesgccunha/agent-skill-cookbook/security/advisories/new
+    about: Report it privately. Do not open a public issue.

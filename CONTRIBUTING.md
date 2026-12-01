@@ -79,12 +79,32 @@ python3 scripts/check.py --max-age-days 90  # also flag pages older than 90 days
 
 The script uses only the standard library. A pull request should end with `PASS`.
 
-## Pull requests
+## How to contribute
+
+Everyone can open an issue. Pull requests are open to **collaborators only**. Pages here are text that people copy into their agents, and a hostile edit is hard to spot in a review, so the maintainer writes the change from your report.
+
+| You have | Go to |
+|---|---|
+| A wrong command, a stale path, a broken link or a claim that no longer holds | [Correction issue](https://github.com/eudesgccunha/agent-skill-cookbook/issues/new?template=correction.md) |
+| A skill or practice that you used on real work | [Idea issue](https://github.com/eudesgccunha/agent-skill-cookbook/issues/new?template=idea.md), with the evidence |
+| A question, or "which skill for X?" | [Discussions](https://github.com/eudesgccunha/agent-skill-cookbook/discussions) |
+| A vulnerability or a malicious command in a page | [SECURITY.md](SECURITY.md). Do not open a public issue. |
+
+Pull requests from non-collaborators are closed with a pointer to these forms. If you are a collaborator, branch from `develop` and open the pull request against `develop`, never `main`.
 
 - One topic per pull request.
 - In the description: what changed, the level of evidence, and what you did not check.
 - Keep commit messages in Conventional Commits form (`docs:`, `fix:`).
 - By contributing you agree your work is released under the [MIT license](LICENSE).
+
+## Issues written with AI
+
+AI help is welcome, but you post the issue, so you own it.
+
+- One problem per issue. Keep it short. Put the steps or the source first.
+- No pasted specs, no rewritten pages. Describe the problem. The fix is the maintainer's to design.
+- Say if an agent wrote part of it, and which model and harness.
+- Do not file issues for a project of your own here.
 
 ## Reviewing
 

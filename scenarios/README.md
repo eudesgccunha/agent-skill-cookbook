@@ -15,6 +15,7 @@ Skill names are in [skills/essentials.md](../skills/essentials.md). Install and 
 | Write or change a Kubernetes manifest | [Kubernetes manifest](kubernetes-manifest.md) |
 | Understand an unfamiliar codebase | [Architecture exploration](architecture-exploration.md) |
 | Draw a diagram | [Diagram](diagram.md) |
+| Build or critique a dashboard | [Dashboard](dashboard.md) |
 | Restructure code without changing behavior | [Refactor](refactor.md) |
 | Review a branch or open a PR | [Review and PR](review-and-pr.md) |
 | Upgrade a dependency or migrate | [Migration](migration.md) |

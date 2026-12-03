@@ -46,7 +46,7 @@ Do not install the same skill by plugin and by `npx skills`. It duplicates.
 - **`cavecrew` subagents.** Written for Claude Code agents. On Pi and OpenCode, behavior depends on the subagent support you have. Untested.
 - **RTK.** The hook only rewrites shell commands. Built-in read and search tools bypass it on every harness. Hook support varies per harness.
 - **Cursor.** Rules still exist beside skills. Cursor 2.4+ has `/migrate-to-skills` to convert old rules and commands.
-- **Pi.** Minimal by design. Few built-ins, so skills carry more weight. Install a subagent extension (section above). `pi config` enables or disables individual skills and extensions.
+- **Pi.** Minimal by design. Few built-ins, so skills carry more weight. Install a [subagent extension](pi.md#pi-install-a-subagent-extension). `pi config` enables or disables individual skills and extensions.
 - **Codex.** Reads `AGENTS.md` before work starts. Put the workflow block there.
 
 ## Instructions block for `AGENTS.md`

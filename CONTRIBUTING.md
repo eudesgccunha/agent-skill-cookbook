@@ -73,11 +73,12 @@ Show these four in the page or in your pull request:
 ## Check your change
 
 ```bash
-python3 scripts/check.py                    # links, anchors, verification line
+python3 scripts/check.py                    # links, anchors, verification lines, scenario pages
+python3 -m unittest discover -s tests       # tests of the check script
 python3 scripts/check.py --max-age-days 90  # also flag pages older than 90 days
 ```
 
-The script uses only the standard library. A pull request should end with `PASS`.
+The script uses only the standard library. A pull request should end with `PASS`. A scenario page needs `Goal:`, `Harness notes:` and `Done when`. A name in backticks there must be in the [skill catalog](skills/README.md), or listed as not a skill in `scripts/check.py`. CI runs both commands on pull requests. It does not run the age check, which would fail pull requests only because time passed.
 
 ## How to contribute
 

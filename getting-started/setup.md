@@ -54,12 +54,16 @@ Caveats:
 
 ## Suggested `AGENTS.md` block
 
+> Last verified: 2026-12-03 · Level: read · Basis: glossary file name only, from the CHANGELOG and skill text of the installed Pocock plugin 1.3.1 (rename in mattpocock/skills PR #1120); later versions not checked
+
 ```markdown
 ## Workflow
-- Design/alignment: use `/grill-with-docs` (records decisions in docs/adr/ and CONTEXT.md).
+- Design/alignment: use `/grill-with-docs` (records decisions in docs/adr/ and GLOSSARY.md).
 - Do not use Superpowers brainstorming for design. Use Superpowers for plan, TDD, debugging and review.
 - These instructions take priority over skills.
 ```
+
+Migrating: Pocock skills 1.3.1 read `GLOSSARY.md` and `GLOSSARY-MAP.md`. If your repo has `CONTEXT.md` or `CONTEXT-MAP.md`, rename it with `git mv` and update the mentions in your `AGENTS.md`.
 
 ## Sources
 

@@ -78,7 +78,7 @@ Never run both skills of one stage in the same session. State your choice in `AG
 
 ## Author preferences
 
-These are the picks of the repo author. Adopt, adjust or ignore.
+These are the picks of the repo author, one per stage, based on reading the skill texts (not on a benchmark). Adopt, adjust or ignore.
 
 | Situation | Pick | Why |
 |---|---|---|
@@ -89,5 +89,6 @@ These are the picks of the repo author. Adopt, adjust or ignore.
 | Review without a spec | Superpowers `requesting-code-review` | Shorter and needs no spec. |
 | Design | Pocock `grill-with-docs` | Superpowers `brainstorming` stays off. |
 | Plan and verify | Superpowers `writing-plans`, `verification-before-completion` | No Pocock equivalent in the same shape. |
+| Review feedback arrived | Superpowers `receiving-code-review` | Verify the feedback before you apply it. No direct Pocock equivalent. |
 
 Reach for Pocock `tdd` only when you trust the agent to follow the loop and want to save tokens.

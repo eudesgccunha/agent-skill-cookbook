@@ -51,11 +51,13 @@ Do not install the same skill by plugin and by `npx skills`. It duplicates.
 
 ## Instructions block for `AGENTS.md`
 
+> Last verified: 2026-12-03 · Level: read · Basis: glossary file name only, from the CHANGELOG and skill text of the installed Pocock plugin 1.3.1 (rename in mattpocock/skills PR #1120); later versions not checked
+
 Put in `AGENTS.md` (the same block [getting-started/setup.md](../getting-started/setup.md) suggests; Claude Code reads it directly from v2.1.277 when no `CLAUDE.md` exists, otherwise through an `@AGENTS.md` import):
 
 ```markdown
 ## Workflow
-- Design/alignment: use `grill-with-docs` (records decisions in docs/adr/ and CONTEXT.md).
+- Design/alignment: use `grill-with-docs` (records decisions in docs/adr/ and GLOSSARY.md).
 - Do not use Superpowers brainstorming for design. Use Superpowers for plan, TDD, debugging and review.
 - Before saying work is done, run the project's verification commands.
 - These instructions take priority over skills.

@@ -2,11 +2,13 @@
 
 > Last verified: 2026-11-23 · Level: read · Basis: written from the skill texts and docs; the scenario was not run end to end
 
+> Last verified: 2026-12-03 · Level: read · Basis: step 1 glossary file name only, from the CHANGELOG and skill text of the installed Pocock plugin 1.3.1 (rename in mattpocock/skills PR #1120); later versions not checked
+
 [All scenarios](README.md)
 
 Goal: agree on the design first, then build it test-first.
 
-1. **Align.** `grill-with-docs` with a repo (`grill-me` without). Output: decisions in `docs/adr/` and `CONTEXT.md`.
+1. **Align.** `grill-with-docs` with a repo (`grill-me` without). Output: decisions in `docs/adr/` and `GLOSSARY.md`.
 2. **Name things.** `domain-modeling` if terms are unclear.
 3. **Plan.** `writing-plans`. Skip Superpowers `brainstorming`.
 4. **Isolate** (optional, bigger work): `using-git-worktrees`.

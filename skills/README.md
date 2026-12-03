@@ -27,6 +27,12 @@ No skill. A Bash hook rewrites commands (`git status` becomes `rtk git status`) 
 | `research` | You need facts from primary sources saved in the repo. |
 | `wizard` | Steps only a human can do: credentials, dashboards, cutovers. |
 | `writing-for-agents` | You edit `AGENTS.md`, `CLAUDE.md` or a skill. |
+| `wayfinder` | The work is more than one session can hold. Maps decision tickets on your issue tracker and resolves them one at a time. You invoke it. |
+| `handoff` | A fresh agent must continue the work. Writes a handoff document in the temporary directory. You invoke it. |
+| `retro` | A session ended and you want to improve the agent's environment for later runs. You invoke it. |
+| `improve-codebase-architecture` | You look for refactors that deepen modules. Builds an HTML report, then grills you on the one you pick. You invoke it. |
+
+> Last verified: 2026-12-03 · Level: read · Basis: skill texts of `wayfinder`, `handoff`, `retro` and `improve-codebase-architecture` in the installed Pocock 1.3.1 plugin; none was run for this row
 
 ## Superpowers (the session-start hook picks skills for you)
 
@@ -76,7 +82,10 @@ Source: https://github.com/DietrichGebert/ponytail
 | `caveman-compress` | A memory file such as `CLAUDE.md` is large. |
 | `caveman-stats` | You want real token usage for the session. |
 | `cavecrew` | Delegate code search, small edits or diff review to cheap subagents. |
+| `caveman-explore` | You are new to a repository, or a direct search failed. A read-only explorer that returns `path:line` only. |
 | `caveman-help` | You forget the modes and commands. |
+
+> Last verified: 2026-12-03 · Level: read · Basis: skill text of `caveman-explore` in the installed Caveman plugin
 
 ## Dashboard design (optional, third party)
 

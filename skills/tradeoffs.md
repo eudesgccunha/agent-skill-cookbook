@@ -65,12 +65,8 @@ Never run both skills of one stage in the same session. State your choice in `AG
 
 1. **Install** the plugin (Claude Code: `/plugin install superpowers@claude-plugins-official`).
 2. **Restart the agent** so the session-start hook loads `using-superpowers`. Without the hook, skills do not auto-load. Name them in your prompt instead.
-3. **Add the priority block to `AGENTS.md`:**
-   ```markdown
-   - Do not use Superpowers brainstorming for design. Use Superpowers for plan, TDD, debugging and review.
-   - These instructions take priority over skills.
-   ```
-4. **Subagent skills** (`subagent-driven-development`, `dispatching-parallel-agents`) need subagent support. Pi: `pi-subagents`. Without it, use `executing-plans`.
+3. **Add the priority rules:** use the [suggested `AGENTS.md` block](../getting-started/setup.md#suggested-agentsmd-block).
+4. **Subagent skills** (`subagent-driven-development`, `dispatching-parallel-agents`) need subagent support. Pi: [subagent extension](../harnesses/pi.md#pi-install-a-subagent-extension). Without it, use `executing-plans`.
 5. **`using-git-worktrees`:** needs a git repo. Keep the working tree committed or stashed before you start.
 6. **Test command:** put the project's test and lint commands in `AGENTS.md`. `verification-before-completion` runs what it finds there.
 
@@ -89,7 +85,7 @@ These are the picks of the repo author. Adopt, adjust or ignore.
 | TDD | Superpowers `test-driven-development` | Long and strict: the agent must see the test fail before it implements. Fits agents that skip tests. |
 | Hard or intermittent bug | Pocock `diagnosing-bugs` | Builds a feedback loop first, then tests hypotheses. Fits flaky and performance bugs. |
 | Ordinary bug | Superpowers `systematic-debugging` | Four phases, no fix before the root cause. Fits a broken test or clear error. |
-| Review with a spec or issue | Pocock `code-review` | Checks the diff against repo standards and against the spec, in parallel. Needs subagents, so Pi needs `pi-subagents`. |
+| Review with a spec or issue | Pocock `code-review` | Checks the diff against repo standards and against the spec, in parallel. Needs subagents (Pi: [subagent extension](../harnesses/pi.md#pi-install-a-subagent-extension)). |
 | Review without a spec | Superpowers `requesting-code-review` | Shorter and needs no spec. |
 | Design | Pocock `grill-with-docs` | Superpowers `brainstorming` stays off. |
 | Plan and verify | Superpowers `writing-plans`, `verification-before-completion` | No Pocock equivalent in the same shape. |

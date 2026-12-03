@@ -14,4 +14,4 @@ Goal: a correct mental model of unfamiliar code, with file references.
 Prompt:
 > Map this repo: entry points, main modules, data flow. Read only. Cite path:line for each claim. Say what you could not confirm.
 
-Harness notes: on Pi, use the subagent extension for the exploration so reads stay out of the main context. Without it, run the exploration in a fresh session. Done when every claim has a file reference and unknowns are listed, not guessed.
+Harness notes: on Pi, use the [subagent extension](../harnesses/pi.md#pi-install-a-subagent-extension) for the exploration so reads stay out of the main context. Without it, run the exploration in a fresh session. Done when every claim has a file reference and unknowns are listed, not guessed.

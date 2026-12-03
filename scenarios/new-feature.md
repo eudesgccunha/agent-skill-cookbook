@@ -21,4 +21,4 @@ Turn Caveman on from step 3. Keep it off for steps 1 and 2.
 Prompt:
 > Use grill-with-docs. Feature: <what>. Constraints: <list>. Ask me one question at a time.
 
-Harness notes: CC can run independent plan tasks through `subagent-driven-development`. OC can too. Pi can too once the subagent extension is installed. Without it, Pi runs the plan task by task in one thread (`executing-plans`). Done when plan tasks are checked off, tests pass and ADRs are written.
+Harness notes: CC can run independent plan tasks through `subagent-driven-development`. OC can too. Pi can too once the [subagent extension](../harnesses/pi.md#pi-install-a-subagent-extension) is installed. Without it, Pi runs the plan task by task in one thread (`executing-plans`). Done when plan tasks are checked off, tests pass and ADRs are written.

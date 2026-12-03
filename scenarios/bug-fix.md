@@ -16,4 +16,4 @@ Goal: fix the cause, not the symptom, with a test that proves it.
 Prompt:
 > Use diagnosing-bugs. Symptom: <what>. Repro: <how>. Do not edit until you show evidence for the cause.
 
-Harness notes: on Pi without a subagent extension, keep the log reading in the main thread and let RTK trim output. With the extension, delegate log reading to a subagent. Done when the new test fails before the fix and passes after.
+Harness notes: on Pi without a [subagent extension](../harnesses/pi.md#pi-install-a-subagent-extension), keep the log reading in the main thread and let RTK trim output. With the extension, delegate log reading to a subagent. Done when the new test fails before the fix and passes after.

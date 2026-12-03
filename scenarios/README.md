@@ -4,7 +4,7 @@
 
 Pick your task, follow the steps. Each scenario names the skills, what changes on Claude Code (CC), OpenCode (OC) and Pi, and how to know you are done.
 
-Skill names are in [skills/essentials.md](../skills/essentials.md). Install and paths per harness are in [harnesses/README.md](../harnesses/README.md).
+Skill names are in [skills/essentials.md](../skills/essentials.md). Install, paths, instructions files and RTK per harness are in [harnesses/README.md](../harnesses/README.md).
 
 ## Quick pick
 
@@ -29,8 +29,6 @@ Skill names are in [skills/essentials.md](../skills/essentials.md). Install and 
 |---|---|---|---|
 | Skills load | Auto-picked by Superpowers hook, or `/name` | Invoke by name, or list them in `AGENTS.md` | Invoke by name, or list them in `AGENTS.md` |
 | Subagents (`cavecrew`, `subagent-driven-development`) | Yes | Yes | Only after you install a subagent extension ([Pi extensions](../harnesses/pi.md#pi-install-a-subagent-extension)). Without it, one thread |
-| Instructions file | `AGENTS.md` (v2.1.277+ without `CLAUDE.md`, else `@AGENTS.md` import) | `AGENTS.md` | `AGENTS.md` |
-| RTK hook | `rtk init -g` | `rtk init -g --opencode` | `rtk init -g --agent pi` |
 
 If a skill does not load by itself, name it in the prompt: "use systematic-debugging".
 
@@ -40,5 +38,4 @@ If a skill does not load by itself, name it in the prompt: "use systematic-debug
 - Ask for evidence: file and line, command output, test result.
 - RTK runs in the background. Check it with `rtk gain`.
 - Caveman: on for execution, off for design and teaching.
-- On Pi, check that a subagent extension is installed before you start a scenario that delegates.
 - If a skill seems missing, run `/skills` (CC) or list the skills folder (OC, Pi), then name the skill in your prompt.

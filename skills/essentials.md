@@ -43,7 +43,7 @@ Both families ship TDD, debugging and review skills. Use one per stage. Default 
 | TDD | Superpowers `test-driven-development` | Long and strict ("Iron Law", verify red, then green). Good when the agent skips tests. Pocock `tdd` is a 38-line loop: pick it to save tokens or when you trust the agent. |
 | Debugging, hard or flaky bug | Pocock `diagnosing-bugs` | Starts by building a feedback loop (failing test, replay, bisect, fuzz), then tests hypotheses. Fits flaky and performance bugs. |
 | Debugging, ordinary failure | Superpowers `systematic-debugging` | Four phases, no fix before root cause. Fits a failing test or clear error. |
-| Review before a PR | Pocock `code-review` | Checks the diff against repo standards and the originating spec, in parallel. Needs subagents (Pi: install the extension) and a spec or issue to compare. |
+| Review before a PR | Pocock `code-review` | Checks the diff against repo standards and the originating spec, in parallel. Needs subagents (Pi: [subagent extension](../harnesses/pi.md#pi-install-a-subagent-extension)) and a spec or issue to compare. |
 | Review without a spec | Superpowers `requesting-code-review` | Shorter, no spec needed. |
 
 Rule: never run both skills of one stage in the same session. Write your choice in `AGENTS.md`. Full comparison and setup: [skills/tradeoffs.md](tradeoffs.md).
@@ -56,7 +56,7 @@ Rule: never run both skills of one stage in the same session. Write your choice 
 | `caveman-commit` | Compact Conventional Commits. |
 | `caveman-compress` | Shrinks large memory files such as `CLAUDE.md`. Sends the file to the model vendor, see [getting-started/security.md](../getting-started/security.md). |
 
-Optional: `caveman-review` (one-line findings), `caveman-stats` (usage), `cavecrew` (needs subagents: native on Claude Code, an extension on Pi).
+Optional: `caveman-review` (one-line findings), `caveman-stats` (usage), `cavecrew` (needs subagents: native on Claude Code, a [subagent extension](../harnesses/pi.md#pi-install-a-subagent-extension) on Pi).
 
 Skip: `caveman-setup`, `caveman-discover`, `caveman-evidence-review`, `caveman-learn`, `caveman-manage`, `caveman-optimize`. They belong to Caveman Cloud (spend observability), not day-to-day coding. They send data to a third party, see [getting-started/security.md](../getting-started/security.md).
 
@@ -80,7 +80,7 @@ Security skills read your code and run `Bash`. Review a plugin before you instal
 
 ## Pi: required extension
 
-On Pi, add a subagent extension to this list. Several Superpowers skills and `cavecrew` depend on subagents. See [Pi extensions](../harnesses/pi.md#pi-install-a-subagent-extension).
+On Pi, add a [subagent extension](../harnesses/pi.md#pi-install-a-subagent-extension) to this list.
 
 ## RTK
 

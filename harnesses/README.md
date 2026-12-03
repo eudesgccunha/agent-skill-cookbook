@@ -10,11 +10,11 @@ All five read the same skill format: a folder with a `SKILL.md`. So Pocock, Supe
 
 | | Claude Code | Codex | Cursor | OpenCode | Pi |
 |---|---|---|---|---|---|
-| Instructions file | `CLAUDE.md`, or `AGENTS.md` from v2.1.277 when no `CLAUDE.md` exists (else import with `@AGENTS.md`) | `AGENTS.md` (`~/.codex/AGENTS.md` for user level) | rules and `AGENTS.md` | `AGENTS.md` | `AGENTS.md`, falls back to `CLAUDE.md` |
+| Instructions file | `CLAUDE.md` or `AGENTS.md` ([which one loads](../getting-started/setup.md#one-instructions-file-agentsmd)) | `AGENTS.md` (`~/.codex/AGENTS.md` for user level) | rules and `AGENTS.md` | `AGENTS.md` | `AGENTS.md`, falls back to `CLAUDE.md` |
 | Skills dir (project) | `.claude/skills` | `.agents/skills` | `.agents/skills`, `.cursor/skills` | `.opencode/skills` | `.pi/skills` |
 | Skills dir (user) | `~/.claude/skills` | `~/.agents/skills` (older docs: `~/.codex/skills`) | `~/.agents/skills`, `~/.cursor/skills` | `~/.config/opencode/skills` | `~/.pi/agent/skills` |
 | Plugins | Yes, `/plugin` | Skills only (as far as found) | Skills, rules | Skills, plugins | Packages (`pi install`) |
-| Subagents | Yes | Limited | Yes | Yes | Only with a subagent extension (required, see below) |
+| Subagents | Yes | Limited | Yes | Yes | Only with a [subagent extension](pi.md#pi-install-a-subagent-extension) |
 
 The non-Claude rows come from web search of vendor docs and the `skills` CLI README, not from running those tools. Treat as unverified.
 
@@ -51,17 +51,7 @@ Do not install the same skill by plugin and by `npx skills`. It duplicates.
 
 ## Instructions block for `AGENTS.md`
 
-> Last verified: 2026-12-03 · Level: read · Basis: glossary file name only, from the CHANGELOG and skill text of the installed Pocock plugin 1.3.1 (rename in mattpocock/skills PR #1120); later versions not checked
-
-Put in `AGENTS.md` (the same block [getting-started/setup.md](../getting-started/setup.md) suggests; Claude Code reads it directly from v2.1.277 when no `CLAUDE.md` exists, otherwise through an `@AGENTS.md` import):
-
-```markdown
-## Workflow
-- Design/alignment: use `grill-with-docs` (records decisions in docs/adr/ and GLOSSARY.md).
-- Do not use Superpowers brainstorming for design. Use Superpowers for plan, TDD, debugging and review.
-- Before saying work is done, run the project's verification commands.
-- These instructions take priority over skills.
-```
+Use the [suggested `AGENTS.md` block](../getting-started/setup.md#suggested-agentsmd-block).
 
 ## Sources
 

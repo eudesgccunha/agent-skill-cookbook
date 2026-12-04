@@ -43,6 +43,18 @@ Prompt with both:
 
 Cost: two skills mean more tokens in context. If the dashboard has two or three simple charts, `dashboard-design` alone is enough.
 
+## With Impeccable (optional)
+
+> Last verified: 2026-12-04 · Level: read · Basis: `SKILL.md` and parts of the `audit` and `polish` references of Impeccable 4.13.1 (commit `837f3a6`); not run on a dashboard
+
+`dashboard-design` leads the build and the critique. Use [Impeccable](../skills/README.md#impeccable) only after the steps above are done, as separate steps:
+
+1. **Technical audit.** `/impeccable:impeccable audit <target>` reports accessibility, performance and responsive problems. It does not fix them.
+2. **Polish, if needed.** `/impeccable:impeccable polish <target>`. Tell it to keep the data forms, layout, tokens and color meaning.
+3. **Check again.** Compare the totals and the screenshots as in step 6.
+
+Why this split: [UI design skills](../skills/tradeoffs.md#ui-design-skills).
+
 Harness notes: the skill is plain text, so it loads the same way on CC, OC and Pi (plugin on CC, skills folder elsewhere). The screenshot step needs a browser tool or Playwright on the machine. Without one, open the page yourself at the three widths and send the images to the agent.
 
 Done when the numbers match the expected totals, the problem is the first thing the eye lands on, and every state was seen on a screenshot you looked at.

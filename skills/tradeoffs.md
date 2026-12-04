@@ -92,3 +92,28 @@ These are the picks of the repo author, one per stage, based on reading the skil
 | Review feedback arrived | Superpowers `receiving-code-review` | Verify the feedback before you apply it. No direct Pocock equivalent. |
 
 Reach for Pocock `tdd` only when you trust the agent to follow the loop and want to save tokens.
+
+## UI design skills
+
+> Last verified: 2026-12-04 · Level: read · Basis: skill texts of `dashboard-design` 2.2.1 (commit `57f9668`), Impeccable 4.13.1 (commit `837f3a6`: `SKILL.md`, parts of the `operate`, `audit` and `polish` references) and Hallmark commit `04977e1`; the skills were not compared on any task
+
+The author's picks among the optional [UI design skills](README.md#ui-design-optional-third-party) and [`dashboard-design`](README.md#dashboard-design-optional-third-party). No measurement says which one is better. Use one design skill per task step.
+
+| Task | Pick | Why, from the skill text |
+|---|---|---|
+| Build, redesign or critique a dashboard, stats page or data-heavy screen | `dashboard-design` | Playbooks, a form for each number, states, and checks that numbers agree. |
+| Build a new landing, marketing or other page without data | `hallmark` | Made for new pages. |
+| Refine, redesign or critique an existing UI without data (pages, forms, settings, app screens) | `impeccable` | Has commands for existing UI. `polish` keeps the current identity. |
+| Technical check of any existing UI, dashboards included (accessibility, performance, responsive) | `impeccable audit` | A code-level audit that reports and does not fix. |
+| Final polish of a finished dashboard, as a separate step | `impeccable polish` | Tell it to keep the data forms, layout, tokens and color meaning. |
+| A single chart | `dataviz` | Claude Code bundles it. |
+
+Impeccable also covers dashboards (its Operate mode). The author prefers `dashboard-design` there because its text goes further on the numbers.
+
+Add these rules next to the table in your instructions file:
+- Your design system wins over the taste of any of these skills.
+- Use `hallmark` on an existing design only when you name it.
+- Tell the agent not to print the `dashboard-design` sign-off block.
+- A skill that you name in the prompt wins over the table.
+
+The table is an instruction, not a block. Impeccable's hooks still run during dashboard work. `/impeccable:impeccable hooks off` turns its design detector off for a project (from its docs, not run).

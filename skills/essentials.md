@@ -20,7 +20,9 @@ Add later if the need shows up: `tdd`, `to-spec`, `implement`, `prototype`, `res
 
 `tdd` is optional here only because Superpowers already ships `test-driven-development`. Keep one.
 
-## Superpowers: keep 5
+## Superpowers: keep 6
+
+> Last verified: 2026-12-03 · Level: read · Basis: skill text of `receiving-code-review` in the installed Superpowers 7.0.2 plugin; the pick is the author opinion
 
 | Skill | Why keep it |
 |---|---|
@@ -29,6 +31,7 @@ Add later if the need shows up: `tdd`, `to-spec`, `implement`, `prototype`, `res
 | `systematic-debugging` | Cause before fix. |
 | `verification-before-completion` | Blocks "done" claims without proof. |
 | `requesting-code-review` | Review gate before merge. |
+| `receiving-code-review` | Verify review feedback before applying it. |
 
 Skip `brainstorming` (grill covers design). The rest (`subagent-driven-development`, `dispatching-parallel-agents`, `using-git-worktrees`, `finishing-a-development-branch`) help on larger plans. Add them when you run multi-task plans.
 
@@ -36,17 +39,7 @@ Superpowers installs as a whole plugin on Claude Code, so every skill loads. Sel
 
 ## When Pocock and Superpowers overlap
 
-Both families ship TDD, debugging and review skills. Use one per stage. Default picks, based on reading the skill texts (not on a benchmark):
-
-| Stage | Pick | Why |
-|---|---|---|
-| TDD | Superpowers `test-driven-development` | Long and strict ("Iron Law", verify red, then green). Good when the agent skips tests. Pocock `tdd` is a 38-line loop: pick it to save tokens or when you trust the agent. |
-| Debugging, hard or flaky bug | Pocock `diagnosing-bugs` | Starts by building a feedback loop (failing test, replay, bisect, fuzz), then tests hypotheses. Fits flaky and performance bugs. |
-| Debugging, ordinary failure | Superpowers `systematic-debugging` | Four phases, no fix before root cause. Fits a failing test or clear error. |
-| Review before a PR | Pocock `code-review` | Checks the diff against repo standards and the originating spec, in parallel. Needs subagents (Pi: [subagent extension](../harnesses/pi.md#pi-install-a-subagent-extension)) and a spec or issue to compare. |
-| Review without a spec | Superpowers `requesting-code-review` | Shorter, no spec needed. |
-
-Rule: never run both skills of one stage in the same session. Write your choice in `AGENTS.md`. Full comparison and setup: [skills/tradeoffs.md](tradeoffs.md).
+Both families ship TDD, debugging and review skills. Use one per stage. The pick for each stage is in one table: [Author preferences](tradeoffs.md#author-preferences). Full comparison and setup: [skills/tradeoffs.md](tradeoffs.md).
 
 ## Caveman: keep 3
 

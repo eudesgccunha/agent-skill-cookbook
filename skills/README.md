@@ -117,3 +117,79 @@ Not part of the author's base setup. Added for people who build dashboards. Sour
   /plugin install dashboard-design@dashboard-design-skill
   ```
 - **Scenario:** [Dashboard](../scenarios/dashboard.md).
+
+## UI design (optional, third party)
+
+> Last verified: 2026-12-04 · Level: tested · Basis: one run each on a throwaway landing page, Claude Code 2.1.336, `claude-sonnet-5-5`, Linux, Hallmark commit `04977e1`, Impeccable 4.13.1 commit `837f3a6` with `DO_NOT_TRACK=1`; Superpowers, Caveman and RTK also installed; no no-skill control; install and risk notes from reading
+
+Not part of the author's base setup. The author decided to keep both after this test. One run each shows that a skill works, not that it beats a plain prompt.
+
+| Skill | Use when |
+|---|---|
+| `hallmark` | You build a new page and want it to look less generic. It also has `redesign` and `audit` verbs for existing pages, which were not run. |
+| `impeccable` | A UI exists and you want to refine or review it. It has many sub-commands; only `polish` was run. |
+
+### Hallmark
+
+Source: https://github.com/Nutlope/hallmark (MIT).
+
+- **What it does:** gives the agent fixed design rules, deals a theme and a page shape, and checks the result with its own linter, `sloplint`.
+- **Evidence:** task "build a landing page from this repo's `README.md`", with material, audience, use and tone in the prompt. The skill loaded when named. It built `index.html`, `tokens.css` and `base.css` in about 4 minutes. The agent reported 0 fails, 0 reflex findings and 0 warnings from `sloplint --render`. Visual quality against a plain prompt was not measured.
+- **When it hurts:**
+  - Process was cut short. In this run the agent skipped the separate hero check, reviewed its own work instead of using a fresh reviewer, and did not show its design choices before building.
+  - Content was dropped. The page left out the Pi extension advice and the verification line convention.
+  - The page still had layout defects that the next Impeccable run found, although the lint was clean. One word in the hero overflowed its column by 17px at 961px wide and by 4px at 1024px.
+- **Risk:** it writes `.hallmark/` (screenshots, log) in your project. Its scripts can download photos from Wikimedia Commons, and call Together AI if `TOGETHER_API_KEY` is set. `install-hook.mjs` edits Claude Code settings; it was not run.
+- **Install (session only, as tested):** clone, check out a commit you read, then start Claude Code with the folder as a plugin.
+  ```
+  git clone https://github.com/Nutlope/hallmark
+  git -C hallmark checkout 04977e15f3dfd6ee4b74c887dac3eb52665d6c92
+  claude --plugin-dir ./hallmark
+  ```
+  Invoke it as `/hallmark:hallmark`. The screenshot checks need Chrome and `puppeteer-core` (tested with 26.0.0, path given in `HALLMARK_PUPPETEER`).
+
+### Impeccable
+
+Source: https://github.com/pbakaus/impeccable (Apache 2.0).
+
+- **What it does:** one skill with design sub-commands such as `polish`, `critique` and `audit`, plus a design detector that runs from hooks.
+- **Evidence:** `polish` on the page that Hallmark built, so the two results are not independent. About 3 minutes, one file changed. Checked again with headless Chrome on the before and after files: the overflow above is gone, the two hero buttons now share a row at 390, 961 and 1024px wide, and the headline at 1024px went from 4 lines to 3. At 320x640 the buttons are still below the fold, as the agent said. It listed open questions instead of rewording copy.
+- **When it hurts:**
+  - It reported four detector warnings and changed nothing for them. It judged two as false positives.
+  - The agent edited files through shell commands, so the per-edit hook (matcher `Edit|Write`) had nothing to match. Only the end-of-turn pass was seen in the session record.
+- **Risk:** hooks on session start, after edits and at the end of a turn. On first use it downloads a binary (about 26 MB) from GitHub releases and checks it against a checksum shipped with the skill. The binary was not audited. With telemetry on, it records which design directions were shown and picked. See [security](../getting-started/security.md#skills-that-send-data-out).
+- **Install (session only, as tested):**
+  ```
+  git clone https://github.com/pbakaus/impeccable
+  git -C impeccable checkout 837f3a633eb52df8d0443b8b2cc67e06e8792a4d
+  DO_NOT_TRACK=1 claude --plugin-dir ./impeccable/plugin
+  ```
+  Invoke it as `/impeccable:impeccable polish <file>`. `DO_NOT_TRACK=1` turns off telemetry, the online catalog of design directions and the update check, so the catalog was not tested.
+
+## Security audit (optional, third party)
+
+> Last verified: 2026-12-04 · Level: tested · Basis: one `quick` profile run on this repo at commit `5167001`, Claude Code 2.1.336, `claude-sonnet-5-5`, Linux, skill commit `c1c8a8c`; both validators run again on the results; other profiles not run; risk notes from reading
+
+Source: https://github.com/cloudflare/security-audit-skill (MIT). Not part of the author's base setup. The author decided to keep it after this test.
+
+| Skill | Use when |
+|---|---|
+| `security-audit` | You want to audit a whole repository and get a report with verified findings. For one PR or diff, see [Trail of Bits](essentials.md#security-trail-of-bits-keep-3). |
+
+- **What it does:** runs reconnaissance, hunting, validation and reporting with separate agents. Each candidate goes to a fresh verifier that tries to disprove it. A short security question does not start the full run.
+- **Evidence:** budget of 12 agent invocations, 11 used, about 9 minutes. Tokens for parent and agents: about 132k output, 0.9M cache write, 6.3M cache read. Result: no finding of low severity or higher, 1 confirmed informational (at that commit, the re-audit commands in [security](../getting-started/security.md#re-run-the-audit) skip some file types), 1 lead that needs a manual check, 1 candidate rejected. The target repo stayed unchanged.
+- **When it helps:** it says what it did not cover, and it keeps unproven leads apart from confirmed findings.
+- **When it hurts:**
+  - Cost. It is large for a small repo of mostly Markdown.
+  - A `quick` run is partial by definition. This repo has little code, so the run says little about what it finds in a real service.
+- **Risk:** it starts many agents that read the whole repo and run shell commands. It runs code from the target only inside a sandbox; in this run the agent wrote its own runner. The agents themselves were not sandboxed. Reports go to `~/security-audit-skill/<repo-name>/`.
+- **Install (session only, as tested):** the repo has no plugin manifest, so wrap the skill folder.
+  ```
+  git clone https://github.com/cloudflare/security-audit-skill cf
+  git -C cf checkout c1c8a8c1471069fb0e188eeaff69b8e8db6564a8
+  mkdir -p cf-plugin/.claude-plugin cf-plugin/skills
+  cp -r cf/skills/security-audit cf-plugin/skills/
+  echo '{"name":"cf-audit","version":"0.0.0"}' > cf-plugin/.claude-plugin/plugin.json
+  claude --plugin-dir ./cf-plugin
+  ```
+  Then ask for a full audit and name the profile and the agent budget.

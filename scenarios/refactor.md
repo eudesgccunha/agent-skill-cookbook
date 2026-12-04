@@ -12,3 +12,7 @@ Goal: change structure, not behavior.
 4. **Review** with `code-review`.
 
 Done when tests pass unchanged and the diff shows no behavior edits.
+
+Harness notes: `code-review` needs subagents. On Pi, install the [subagent extension](../harnesses/pi.md#pi-install-a-subagent-extension) first.
+
+> Last verified: 2026-12-03 · Level: read · Basis: goal, harness notes and done-when added from the other pages of this guide and the skill texts; not run end to end

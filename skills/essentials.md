@@ -18,6 +18,8 @@ You do not need every skill. This is the short list worth installing, and what t
 
 Add later if the need shows up: `tdd`, `to-spec`, `implement`, `prototype`, `research`, `codebase-design`, `wizard`, `writing-for-agents`.
 
+Some scenarios use skills outside this list: [Large work](../scenarios/large-work.md) uses `wayfinder` and `handoff`, [Incident](../scenarios/incident.md) uses `retro`, [Architecture exploration](../scenarios/architecture-exploration.md) uses `improve-codebase-architecture` and `codebase-design`, and [Refactor](../scenarios/refactor.md) uses `codebase-design`.
+
 `tdd` is optional here only because Superpowers already ships `test-driven-development`. Keep one.
 
 ## Superpowers: keep 6
@@ -49,7 +51,7 @@ Both families ship TDD, debugging and review skills. Use one per stage. The pick
 | `caveman-commit` | Compact Conventional Commits. |
 | `caveman-compress` | Shrinks large memory files such as `CLAUDE.md`. Sends the file to the model vendor, see [getting-started/security.md](../getting-started/security.md). |
 
-Optional: `caveman-review` (one-line findings), `caveman-stats` (usage), `cavecrew` (needs subagents: native on Claude Code, a [subagent extension](../harnesses/pi.md#pi-install-a-subagent-extension) on Pi).
+Optional: `caveman-explore` (used in [Architecture exploration](../scenarios/architecture-exploration.md)), `caveman-review` (one-line findings), `caveman-stats` (usage), `cavecrew` (needs subagents: native on Claude Code, a [subagent extension](../harnesses/pi.md#pi-install-a-subagent-extension) on Pi).
 
 Skip: `caveman-setup`, `caveman-discover`, `caveman-evidence-review`, `caveman-learn`, `caveman-manage`, `caveman-optimize`. They belong to Caveman Cloud (spend observability), not day-to-day coding. They send data to a third party, see [getting-started/security.md](../getting-started/security.md).
 

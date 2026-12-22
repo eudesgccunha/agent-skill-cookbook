@@ -2,9 +2,13 @@
 
 > Last verified: 2026-11-23 · Level: read · Basis: skill texts of the installed plugins; picks are the author opinion
 
+> Last verified: 2026-12-22 · Level: read · Basis: Pocock-only flow and install scope, the author's choice; not measured
+
 You do not need every skill. This is the short list worth installing, and what to skip.
 
-## Pocock: keep 7
+## Pocock: keep the plugin
+
+Pocock drives the work. The plugin installs every skill. These are the core ones.
 
 | Skill | Why keep it |
 |---|---|
@@ -15,33 +19,12 @@ You do not need every skill. This is the short list worth installing, and what t
 | `diagnosing-bugs` | Strong loop for hard or flaky bugs. |
 | `code-review` | Standards plus spec review before a PR. |
 | `pr` | PR body in one step. |
+| `to-spec`, `to-tickets`, `implement` | Planning and build flow. |
+| `tdd` | Test-first work. |
 
-Add later if the need shows up: `tdd`, `to-spec`, `implement`, `prototype`, `research`, `codebase-design`, `wizard`, `writing-for-agents`.
+Add later if the need shows up: `implement-spec`, `prototype`, `research`, `codebase-design`, `wizard`, `writing-for-agents`.
 
 Some scenarios use skills outside this list: [Large work](../scenarios/large-work.md) uses `wayfinder` and `handoff`, [Incident](../scenarios/incident.md) uses `retro`, [Architecture exploration](../scenarios/architecture-exploration.md) uses `improve-codebase-architecture` and `codebase-design`, and [Refactor](../scenarios/refactor.md) uses `codebase-design`.
-
-`tdd` is optional here only because Superpowers already ships `test-driven-development`. Keep one.
-
-## Superpowers: keep 6
-
-> Last verified: 2026-12-03 · Level: read · Basis: skill text of `receiving-code-review` in the installed Superpowers 7.0.2 plugin; the pick is the author opinion
-
-| Skill | Why keep it |
-|---|---|
-| `writing-plans` | Turns a spec into steps before code. |
-| `test-driven-development` | Test-first discipline for features and fixes. |
-| `systematic-debugging` | Cause before fix. |
-| `verification-before-completion` | Blocks "done" claims without proof. |
-| `requesting-code-review` | Review gate before merge. |
-| `receiving-code-review` | Verify review feedback before applying it. |
-
-Skip `brainstorming` (grill covers design). The rest (`subagent-driven-development`, `dispatching-parallel-agents`, `using-git-worktrees`, `finishing-a-development-branch`) help on larger plans. Add them when you run multi-task plans.
-
-Superpowers installs as a whole plugin on Claude Code, so every skill loads. Selective install is not confirmed. Disable what you skip through the "Superpowers" line in your `AGENTS.md`.
-
-## When Pocock and Superpowers overlap
-
-Both families ship TDD, debugging and review skills. Use one per stage. The pick for each stage is in one table: [Author preferences](tradeoffs.md#author-preferences). Full comparison and setup: [skills/tradeoffs.md](tradeoffs.md).
 
 ## Caveman: keep 3
 
@@ -84,3 +67,7 @@ No skill to pick. Install the hook for your harness (see [harnesses/README.md](.
 ## Ponytail
 
 Optional. Install only if the agent over-builds.
+
+## Where to install
+
+Install on the machine only what serves every project: the Pocock plugin, `system-design`, `ai-engineering` and `skill-creator-portable` (the last three are [candidates](candidates.md)). Everything else goes in the repository that needs it.

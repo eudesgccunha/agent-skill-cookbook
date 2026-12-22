@@ -8,7 +8,9 @@ Descriptions come from the installed plugins (November 2026). Verify against you
 
 No skill. A Bash hook rewrites commands (`git status` becomes `rtk git status`) and compresses output. Always on. It does not cover Read, Grep or Glob.
 
-## Pocock (you invoke)
+Skills the author has not used yet are listed apart: [candidates](candidates.md).
+
+## Pocock
 
 | Skill | Use when |
 |---|---|
@@ -16,6 +18,9 @@ No skill. A Bash hook rewrites commands (`git status` becomes `rtk git status`) 
 | `grill-with-docs` | A repo exists. Same interview, but it writes ADRs and a glossary as it goes. Default for design. |
 | `setup-matt-pocock-skills` | Once per repo, before the other engineering skills. Sets the issue tracker, label vocabulary and doc layout. |
 | `domain-modeling` | Terms are ambiguous, or a decision needs an ADR or glossary entry. |
+| `to-tickets` | A spec must be split into tickets. |
+| `implement-spec` | A whole spec, built with subagents in parallel. |
+| `ask-matt` | You do not know which Pocock skill fits. |
 | `to-spec` | A conversation already settled the design. Turns it into a spec in the issue tracker, no new interview. |
 | `implement` | A spec or set of tickets exists and you want it built. |
 | `tdd` | You want test-first work. |
@@ -32,28 +37,9 @@ No skill. A Bash hook rewrites commands (`git status` becomes `rtk git status`) 
 | `retro` | A session ended and you want to improve the agent's environment for later runs. You invoke it. |
 | `improve-codebase-architecture` | You look for refactors that deepen modules. Builds an HTML report, then grills you on the one you pick. You invoke it. |
 
+> Last verified: 2026-12-22 · Level: read · Basis: skill list in `plugin.json` of the installed Pocock 1.3.1 plugin, for `to-tickets`, `implement-spec` and `ask-matt`; none was run for this row
+
 > Last verified: 2026-12-03 · Level: read · Basis: skill texts of `wayfinder`, `handoff`, `retro` and `improve-codebase-architecture` in the installed Pocock 1.3.1 plugin; none was run for this row
-
-## Superpowers (the session-start hook picks skills for you)
-
-| Skill | Use when |
-|---|---|
-| `using-superpowers` | Loaded automatically at session start. Makes the agent check for a skill before answering. |
-| `brainstorming` | Creative or design work. Skip it in this setup: `grill-with-docs` does that job. |
-| `writing-plans` | A spec exists for a multi-step task, before touching code. |
-| `using-git-worktrees` | Feature work needs isolation from the current workspace. |
-| `executing-plans` | You run the plan yourself in the current session. |
-| `subagent-driven-development` | The plan has independent tasks that subagents can take. |
-| `dispatching-parallel-agents` | Two or more tasks share no state and do not depend on each other. |
-| `test-driven-development` | Implementing any feature or bugfix, before writing implementation code. |
-| `systematic-debugging` | Any bug, test failure or odd behavior, before proposing a fix. |
-| `verification-before-completion` | About to say "done", commit or open a PR. Forces you to run checks first. |
-| `requesting-code-review` | A major task or feature is done, before merge. |
-| `receiving-code-review` | Review feedback arrived. Verify it before applying it. |
-| `finishing-a-development-branch` | Work is complete and tests pass. Decide how to integrate. |
-| `writing-skills` | You create or edit a skill. |
-
-Overlap with Pocock: TDD, debugging, review. Pick one family per stage.
 
 ## Ponytail (optional)
 
@@ -61,7 +47,7 @@ Not installed in the author's setup. The notes below come from its README as sum
 
 - **What:** makes the agent write less code (YAGNI).
 - **Use when:** the agent over-builds, adds abstractions nobody asked for, or inflates diffs.
-- **Skip when:** the agent already stays in scope. Superpowers plus a tight `AGENTS.md` is often enough.
+- **Skip when:** the agent already stays in scope. A tight `AGENTS.md` is often enough.
 - **Toggle:** `/ponytail` to enable, "stop ponytail" to disable.
 - **Install (Claude Code):**
   ```

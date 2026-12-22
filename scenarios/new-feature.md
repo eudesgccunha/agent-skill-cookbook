@@ -10,10 +10,10 @@ Goal: agree on the design first, then build it test-first.
 
 1. **Align.** `grill-with-docs` with a repo (`grill-me` without). Output: decisions in `docs/adr/` and `GLOSSARY.md`.
 2. **Name things.** `domain-modeling` if terms are unclear.
-3. **Plan.** `writing-plans`. Skip Superpowers `brainstorming`.
-4. **Isolate** (optional, bigger work): `using-git-worktrees`.
-5. **Build.** `test-driven-development`, one small step at a time.
-6. **Verify.** `verification-before-completion`.
+3. **Plan.** `to-spec`, then `to-tickets`.
+4. **Isolate** (optional, bigger work): `git worktree add`.
+5. **Build.** `implement`, with `tdd` one small step at a time.
+6. **Verify.** Run the project's test and lint commands and paste the output.
 7. **Ship:** [Review and PR](review-and-pr.md).
 
 Turn Caveman on from step 3. Keep it off for steps 1 and 2.
@@ -21,4 +21,6 @@ Turn Caveman on from step 3. Keep it off for steps 1 and 2.
 Prompt:
 > Use grill-with-docs. Feature: <what>. Constraints: <list>. Ask me one question at a time.
 
-Harness notes: CC can run independent plan tasks through `subagent-driven-development`. OC can too. Pi can too once the [subagent extension](../harnesses/pi.md#pi-install-a-subagent-extension) is installed. Without it, Pi runs the plan task by task in one thread (`executing-plans`). Done when plan tasks are checked off, tests pass and ADRs are written.
+Harness notes: CC and OC can build a whole spec with `implement-spec`, which uses subagents. Pi can too once the [subagent extension](../harnesses/pi.md#pi-install-a-subagent-extension) is installed. Without it, use `implement` ticket by ticket in one thread. Done when tickets are closed, tests pass and ADRs are written.
+
+> Last verified: 2026-12-22 · Level: read · Basis: Superpowers steps replaced by Pocock skills or plain steps, from skill names and descriptions; not run end to end

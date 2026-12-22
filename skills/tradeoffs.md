@@ -1,97 +1,61 @@
-# Pocock vs Superpowers: trade-offs, setup and preferences
+# Conflicts and preferences
 
-> Last verified: 2026-11-23 · Level: read · Basis: skill texts of the installed plugins; no benchmark
+> Last verified: 2026-12-22 · Level: read · Basis: skill names and descriptions, and the author's own guide of 2026-12-21; the skills were not compared on any task
 
-Both families ship TDD, debugging and review skills. This page compares them, lists what to configure before you use each one, and records the author's picks.
+The author dropped Superpowers on 2026-12-22 and uses Matt Pocock's skills for the whole flow. This page says who wins when two skills fit. Picks come from reading, not from a benchmark.
 
-Based on reading the installed skill texts (November 2026), not on a benchmark. Re-read the skills after an update, they change.
+## Which skill for each step
 
-## Trade-offs by stage
+| Situation | Pick |
+|---|---|
+| Vague idea, no code | `grill-me` |
+| Vague requirement in a repo | `grill-with-docs` |
+| Conversation ready to become a spec | `to-spec` |
+| Spec to split | `to-tickets` |
+| Implement a spec or tickets | `implement`, or `implement-spec` with subagents |
+| Test-first code | `tdd` |
+| Any bug or performance regression | `diagnosing-bugs` |
+| Review a diff before merge | `code-review` |
+| Describe a pull request | `pr` |
+| Pass the work to another agent | `handoff` |
 
-### TDD
+Pocock has no skill that checks "done" claims. Put your test and lint commands in `AGENTS.md` and require them to run.
 
-| | Pocock `tdd` | Superpowers `test-driven-development` |
-|---|---|---|
-| Size | About 38 lines, plus `tests.md` and `mocking.md` | About 330 lines |
-| Style | Light reference for good tests: behavior through public interfaces, agreed seams, anti-patterns | Strict. An "Iron Law", then red, verify red, green, verify green, refactor |
-| Strength | Teaches what a good test is. Fewer tokens | Enforces the loop even when the agent wants to skip tests |
-| Cost | Does not force the agent to follow it | Long. Costs more tokens on every use |
-| Pick when | You trust the agent and want to save tokens | The agent skips tests or writes them after the code |
+## Known conflicts
 
-Pocock `tdd` asks you to confirm the seams (where tests go) before writing any test. Expect that question.
+Names marked in [candidates](candidates.md) are untested.
 
-### Debugging
+| Conflict | Rule |
+|---|---|
+| `system-design` and `codebase-design` | Between services: `system-design`. Inside the code: `codebase-design` |
+| `ai-engineering` and `evals-start` | Architecture in the first, measurement in the second |
+| `ai-engineering` and `mcp-builder-portable` | The first decides if an MCP server fits, the second builds it |
+| `skill-creator-portable` and `writing-for-agents` | A skill with tests: the first. `AGENTS.md`: the second |
+| Postgres and ClickHouse skills | Use the one for the database where the SQL will run |
+| `amazon-aurora-postgresql` and `supabase-postgres-best-practices` | Cluster and cost: AWS. SQL, schema and indexes: Supabase |
+| `kubernetes-specialist`, `aws-containers`, `azure-kubernetes` | Inside the cluster: the first. The cluster and cloud: the provider skill |
+| GitHub and GitLab pipeline skills | Follow the server in `git remote` |
+| `aws-observability` and Grafana skills | Grafana by default, AWS only for CloudWatch and CloudTrail |
+| Caveman and Humanizer | Caveman only in chat, Humanizer only in documents |
+| Ponytail and `codebase-design` | The decided structure wins. Ponytail trims the excess |
+| `security-audit`, `artex-skill`, `decepticon` | Code: the first. Running application: the second. Whole environment: the third |
 
-| | Pocock `diagnosing-bugs` | Superpowers `systematic-debugging` |
-|---|---|---|
-| Idea | Build a feedback loop first (failing test, curl script, replay, bisect, fuzz), then test hypotheses | Four phases: root cause, pattern analysis, hypothesis, implementation. No fix before the root cause |
-| Strength | Handles flaky and performance bugs. Reads `GLOSSARY.md` and ADRs for context | Simple and fast for a clear error or failing test |
-| Cost | Longer, more setup per bug | May stall on bugs you cannot reproduce on demand |
-| Pick when | Hard, intermittent or slow bug | Test failure, stack trace or clear error |
-
-### Review
-
-| | Pocock `code-review` | Superpowers `requesting-code-review` |
-|---|---|---|
-| Idea | Two reviewers in parallel: Standards (repo rules plus a Fowler smell baseline) and Spec (what was asked) | Request a review of the finished work before merge |
-| Strength | Catches scope creep and missing requirements, not only style | Short (about 95 lines), needs no spec |
-| Cost | Needs subagents, a fixed starting point and a spec source | Less depth on spec compliance |
-| Pick when | An issue or spec exists | No spec, small change |
-
-Superpowers also has `receiving-code-review` (verify feedback before applying it) and `verification-before-completion` (run checks before saying done). Pocock has no direct equivalent. Keep both Superpowers ones regardless of your other picks.
-
-### Rule
-
-Never run both skills of one stage in the same session. State your choice in `AGENTS.md`.
-
-## Setup before you use them
-
-### Pocock
+## Setup before you use Pocock
 
 1. **Install** (see [harnesses/README.md](../harnesses/README.md)).
 2. **Run `setup-matt-pocock-skills` once per repo.** It is prompt-driven: it explores the repo, proposes answers, you confirm. It writes:
    - `docs/agents/issue-tracker.md`: where issues live. GitHub (needs the `gh` CLI), GitLab (needs `glab`), local markdown under `.scratch/`, or other.
    - `docs/agents/domain.md`: where `GLOSSARY.md` and ADRs live. Single context by default, multi-context for monorepos.
-   - `docs/agents/triage-labels.md`: only if the `triage` skill is installed. Defaults: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`.
-   - An `## Agent skills` block in your existing `CLAUDE.md` or `AGENTS.md`. It edits `CLAUDE.md` first when it exists, then `AGENTS.md`, and asks before it creates one. If you use an `@AGENTS.md` shim, move the block into `AGENTS.md` ([getting-started/setup.md](../getting-started/setup.md#one-instructions-file-agentsmd)).
+   - `docs/agents/triage-labels.md`: only if the `triage` skill is installed.
+   - An `## Agent skills` block in your existing `CLAUDE.md` or `AGENTS.md`. It edits `CLAUDE.md` first when it exists. If you use an `@AGENTS.md` shim, move the block into `AGENTS.md` ([setup](../getting-started/setup.md#one-instructions-file-agentsmd)).
 3. **For `code-review`:**
    - Have a spec source: an issue reference in the commit messages, a path you pass, or a file under `docs/`, `specs/` or `.scratch/`. With none, the Spec review is skipped.
-   - Document your standards in `CODING_STANDARDS.md`, `CONTRIBUTING.md` or similar. With none, only the smell baseline applies.
+   - Document your standards in `CODING_STANDARDS.md`, `CONTRIBUTING.md` or similar.
    - Subagent support. On Pi, install `pi-subagents` ([Pi extensions](../harnesses/pi.md#pi-install-a-subagent-extension)).
-4. **For `tdd` and `diagnosing-bugs`:** create `GLOSSARY.md` and `docs/adr/` (through `grill-with-docs` or `domain-modeling`). Both skills read them when they exist. They work without them.
-5. **For `to-spec`, `to-tickets`, `triage`:** the issue tracker from step 2 must work. Run `gh auth status` first.
+4. **For `tdd` and `diagnosing-bugs`:** create `GLOSSARY.md` and `docs/adr/` through `grill-with-docs` or `domain-modeling`. Both work without them.
+5. **For `to-spec`, `to-tickets`, `triage`:** the issue tracker from step 2 must work.
 
-### Superpowers
-
-1. **Install** the plugin (Claude Code: `/plugin install superpowers@claude-plugins-official`).
-2. **Restart the agent** so the session-start hook loads `using-superpowers`. Without the hook, skills do not auto-load. Name them in your prompt instead.
-3. **Add the priority rules:** use the [suggested `AGENTS.md` block](../getting-started/setup.md#suggested-agentsmd-block).
-4. **Subagent skills** (`subagent-driven-development`, `dispatching-parallel-agents`) need subagent support. Pi: [subagent extension](../harnesses/pi.md#pi-install-a-subagent-extension). Without it, use `executing-plans`.
-5. **`using-git-worktrees`:** needs a git repo. Keep the working tree committed or stashed before you start.
-6. **Test command:** put the project's test and lint commands in `AGENTS.md`. `verification-before-completion` runs what it finds there.
-
-### Both
-
-- One instructions file (`AGENTS.md`) with your stage choices, so the agent never picks two skills for one stage.
-- A `docs/adr/` folder, so decisions have a place to land.
-- Do not install the same skill through a plugin and through `npx skills`.
-
-## Author preferences
-
-These are the picks of the repo author, one per stage, based on reading the skill texts (not on a benchmark). Adopt, adjust or ignore.
-
-| Situation | Pick | Why |
-|---|---|---|
-| TDD | Superpowers `test-driven-development` | Long and strict: the agent must see the test fail before it implements. Fits agents that skip tests. |
-| Hard or intermittent bug | Pocock `diagnosing-bugs` | Builds a feedback loop first, then tests hypotheses. Fits flaky and performance bugs. |
-| Ordinary bug | Superpowers `systematic-debugging` | Four phases, no fix before the root cause. Fits a broken test or clear error. |
-| Review with a spec or issue | Pocock `code-review` | Checks the diff against repo standards and against the spec, in parallel. Needs subagents (Pi: [subagent extension](../harnesses/pi.md#pi-install-a-subagent-extension)). |
-| Review without a spec | Superpowers `requesting-code-review` | Shorter and needs no spec. |
-| Design | Pocock `grill-with-docs` | Superpowers `brainstorming` stays off. |
-| Plan and verify | Superpowers `writing-plans`, `verification-before-completion` | No Pocock equivalent in the same shape. |
-| Review feedback arrived | Superpowers `receiving-code-review` | Verify the feedback before you apply it. No direct Pocock equivalent. |
-
-Reach for Pocock `tdd` only when you trust the agent to follow the loop and want to save tokens.
+Do not install the same skill through a plugin and through `npx skills`.
 
 ## UI design skills
 

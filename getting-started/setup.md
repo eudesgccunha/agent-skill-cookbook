@@ -9,8 +9,7 @@ Checked against Claude Code on Ubuntu, November 2026.
 rtk init -g
 rtk gain          # must print savings stats; "command not found" means wrong package
 
-# Superpowers, Pocock skills
-claude plugin install superpowers@claude-plugins-official
+# Pocock skills
 claude plugin install mattpocock-skills@claude-plugins-official
 
 # Caveman (optional)
@@ -54,14 +53,17 @@ Caveats:
 
 ## Suggested `AGENTS.md` block
 
+> Last verified: 2026-12-22 · Level: read · Basis: block rewritten for the Pocock-only flow; not run
+
 > Last verified: 2026-12-03 · Level: read · Basis: author's recommended rules; glossary file name from the CHANGELOG and skill text of the installed Pocock plugin 1.3.1 (rename in mattpocock/skills PR #1120); later versions not checked
 
 ```markdown
 ## Workflow
-- Design/alignment: use `/grill-with-docs` (records decisions in docs/adr/ and GLOSSARY.md).
-- Do not use Superpowers brainstorming for design. Use Superpowers for plan, TDD, debugging and review.
+- Precedence: my request > these rules > skill. One skill per step.
+- Matt Pocock's skills drive the work: grill-with-docs, to-spec, to-tickets, implement, tdd, diagnosing-bugs, code-review, pr.
+- Suggest grill-me, grill-with-docs, to-spec, to-tickets, implement and handoff. I invoke them.
 - Before saying work is done, run the project's verification commands.
-- These instructions take priority over skills.
+- Caveman stays in chat: not in documents, PRs or security reports.
 ```
 
 Migrating: Pocock skills 1.3.1 read `GLOSSARY.md` and `GLOSSARY-MAP.md`. If your repo has `CONTEXT.md` or `CONTEXT-MAP.md`, rename it with `git mv` and update the mentions in your `AGENTS.md`.
@@ -69,7 +71,6 @@ Migrating: Pocock skills 1.3.1 read `GLOSSARY.md` and `GLOSSARY-MAP.md`. If your
 ## Sources
 
 - RTK: https://github.com/rtk-ai/rtk
-- Superpowers: https://github.com/obra/superpowers
 - Pocock skills: https://github.com/mattpocock/skills
 - Caveman: https://github.com/JuliusBrussee/caveman
 - Ponytail: https://github.com/DietrichGebert/ponytail

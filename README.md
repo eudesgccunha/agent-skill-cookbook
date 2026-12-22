@@ -1,6 +1,6 @@
 # agent-skill-cookbook
 
-The skills and practices one developer uses, with the evidence level of each. Covers RTK, Superpowers, Matt Pocock's skills, Caveman and Ponytail, across Claude Code, OpenCode and Pi (plus Codex and Cursor notes).
+The skills and practices one developer uses, with the evidence level of each. Covers Matt Pocock's skills, RTK, Caveman and Ponytail, across Claude Code, OpenCode and Pi (plus Codex and Cursor notes).
 
 ## Scope and evidence
 
@@ -13,18 +13,17 @@ Every page says how it was checked (`tested`, `read` or `web`). Today almost all
 | Tool | What it does | How it runs |
 |---|---|---|
 | RTK | CLI proxy that compresses command output | Automatic (Bash hook) |
-| Superpowers | Plan, TDD, debugging, subagents, review | Automatic (session-start hook picks skills) |
-| Pocock skills | Grilling, domain modeling, TDD, review, PR | You invoke them |
+| Pocock skills | The whole flow: grilling, spec, tickets, implement, TDD, review, PR | You invoke them, or the agent picks them |
 | Caveman | Short replies, fewer output tokens | Mode you toggle |
 | Ponytail (optional) | Makes the agent write less code | Mode you toggle |
 
-Recommended base: RTK + Pocock (design) + Superpowers (execution). On Pi, also install a subagent extension, and optionally the Cursor and LiteLLM provider extensions ([Pi extensions](harnesses/pi.md#pi-install-a-subagent-extension)). Caveman and Ponytail are optional.
+Recommended base: RTK + Matt Pocock's skills, which drive the work from requirement to pull request. Other skills come in only where Pocock has nothing: design of UIs and systems, databases, cloud, CI, observability, security, evals and prose. On Pi, also install a subagent extension, and optionally the Cursor and LiteLLM provider extensions ([Pi extensions](harnesses/pi.md#pi-install-a-subagent-extension)). Caveman and Ponytail are optional.
 
 ## Rule of thumb
 
-Design with Pocock. Execute with Superpowers. Compress with RTK and Caveman.
+One skill per step. Drive with Pocock. Compress with RTK, and Caveman in chat only.
 
-Pocock and Superpowers overlap on TDD, debugging and review. Pick one per stage and say so in `AGENTS.md`. Trade-offs and the author's picks: [skills/tradeoffs.md](skills/tradeoffs.md).
+Superpowers was part of this setup until 2026-12-22 and is not anymore. Who wins when two skills fit: [skills/tradeoffs.md](skills/tradeoffs.md). Skills the author has not used yet: [skills/candidates.md](skills/candidates.md).
 
 **Before you install anything, read [security](getting-started/security.md).** Then follow [setup](getting-started/setup.md) and pick a [scenario](scenarios/README.md).
 
@@ -34,7 +33,7 @@ Pocock and Superpowers overlap on TDD, debugging and review. Pick one per stage 
 |---|---|
 | [getting-started/](getting-started/) | [Setup](getting-started/setup.md) and [security](getting-started/security.md). Read both first |
 | [scenarios/](scenarios/README.md) | Step-by-step recipes: bug fix, new feature, Kubernetes manifest, architecture exploration, diagram, refactor, review and PR, migration, large work, research, incident |
-| [skills/](skills/README.md) | [Catalog](skills/README.md) of when to use each skill, the [essentials](skills/essentials.md) worth installing, and Pocock vs Superpowers [trade-offs](skills/tradeoffs.md) |
+| [skills/](skills/README.md) | [Catalog](skills/README.md) of when to use each skill, the [essentials](skills/essentials.md) worth installing, [conflicts and preferences](skills/tradeoffs.md), and untested [candidates](skills/candidates.md) |
 | [harnesses/](harnesses/README.md) | Claude Code, OpenCode, Pi, Codex and Cursor: install, paths, differences. [Pi extensions](harnesses/pi.md) |
 | [practices/](practices/README.md) | Cross-cutting good practice, starting with [cutting token cost](practices/token-cost.md) |
 | [examples/](examples/diagrams/harness-bench-run-flow.html) | Reference artifacts, such as an HTML diagram |

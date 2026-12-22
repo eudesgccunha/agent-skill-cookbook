@@ -12,4 +12,8 @@
 
 Check RTK with `rtk gain`.
 
+> Last verified: 2026-12-22 · Level: web · Basis: a third-party summary of a JetBrains test, not reproduced
+
+A [summary of a JetBrains test](https://www.mindstudio.ai/blog/claude-token-saving-plugins-tested/) reports no relevant saving from RTK. The author keeps RTK for now. Measure on your own work before you adopt it.
+
 Ponytail is a different lever: it cuts code the agent writes, not tokens. See [Ponytail](../skills/README.md#ponytail-optional).

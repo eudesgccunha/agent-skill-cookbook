@@ -6,7 +6,7 @@ Pi is minimal by design. These extensions fill the gaps. Back to [harnesses](REA
 
 ## Pi: install a subagent extension
 
-Pi has no built-in subagents. Several skills and scenarios in this cookbook delegate work to subagents (`subagent-driven-development`, `dispatching-parallel-agents`, `cavecrew`, the exploration step in [architecture exploration](../scenarios/architecture-exploration.md)). **On Pi, install a subagent extension before you rely on them.** Without it, run everything in one thread.
+Pi has no built-in subagents. Several skills and scenarios in this cookbook delegate work to subagents (`implement-spec`, `code-review`, `cavecrew`, the exploration step in [architecture exploration](../scenarios/architecture-exploration.md)). **On Pi, install a subagent extension before you rely on them.** Without it, run everything in one thread.
 
 Use `pi-subagents` by nicopreme, from the pi.dev packages tab:
 
@@ -46,3 +46,5 @@ Requirements and gotchas, from the package pages (November 2026, not tested here
 - **Trust:** all three run code inside Pi. Read the source before you install or update them, and pin versions when you can.
 
 Check after install: restart Pi, read the startup header for the loaded extensions, run `/login litellm` or set the Cursor key, then start Pi with one model from each provider.
+
+> Last verified: 2026-12-22 · Level: read · Basis: Superpowers removed from this page; other claims not rechecked

@@ -6,7 +6,7 @@ How the same toolset applies to Claude Code, Codex, Cursor, OpenCode and Pi. Che
 
 ## What carries over
 
-All five read the same skill format: a folder with a `SKILL.md`. So Pocock, Superpowers and Caveman skills are portable. What differs is how you install them, which hooks run, and where the instructions file lives.
+All five read the same skill format: a folder with a `SKILL.md`. So Pocock and Caveman skills are portable. What differs is how you install them, which hooks run, and where the instructions file lives.
 
 | | Claude Code | Codex | Cursor | OpenCode | Pi |
 |---|---|---|---|---|---|
@@ -33,15 +33,33 @@ Run the Pocock one without `-a` and choose skills and agent in the menu. Select 
 |---|---|---|---|---|---|
 | RTK | `rtk init -g` | Not in `rtk init --agent` list. Check the RTK README | `rtk init -g --agent cursor` | `rtk init -g --opencode` | `rtk init -g --agent pi` |
 | Pocock | plugin or `npx skills` | `npx skills`, pick Codex | `npx skills`, pick Cursor | `npx skills`, pick OpenCode | `npx skills`, pick Pi |
-| Superpowers | `/plugin install superpowers@claude-plugins-official` | Follow `obra/superpowers` docs | Follow `obra/superpowers` docs | Manual, see its `INSTALL.md` | Listed as supported, command unconfirmed |
 | Caveman | plugin or `npx skills` | `npx skills` | `npx skills` | `npx skills` | `npx skills` |
 | Ponytail | `/plugin install ponytail@ponytail` | `npx skills` | `npx skills` | `opencode-ponytail` package | `pi install npm:@dietrichgebert/ponytail` |
 
 Do not install the same skill by plugin and by `npx skills`. It duplicates.
 
+## One install for several agents
+
+> Last verified: 2026-12-22 · Level: tested · Basis: `npx skills@latest add <local folder> -g -a claude-code` on Linux copied two skills to `~/.claude/skills`; the project-level and multi-agent behavior is from the author's test of 2026-12-21, not rerun
+
+```bash
+npx skills@latest add mattpocock/skills -a pi -a claude-code
+```
+
+In a project this writes `.agents/skills/` (read by Pi, OpenCode, Codex and Cursor) and links `.claude/skills/` for Claude Code. Add `--skill <name>` to install only what you need. Commit `.agents/skills/` and `skills-lock.json`. Do not run it for a skill you already have as a plugin.
+
+| Agent | How you call a skill |
+|---|---|
+| Pi | `/skill:name` |
+| Claude Code | `/name` |
+| OpenCode | `@name` |
+| Codex | `$name` |
+| Cursor | `/name` |
+
+Do not rely on `disable-model-invocation` in Codex or Cursor: Codex does not document it, and a [Cursor forum report](https://forum.cursor.com/t/disable-model-invocation-true-ignored-in-agents-skills/166846) says it is ignored. Cursor and OpenCode also read `.claude/skills/`, so look for duplicates.
+
 ## What changes in practice
 
-- **Superpowers auto-loading.** On Claude Code its session-start hook loads `using-superpowers`. Elsewhere you may lose that, so invoke skills by name or reference them from `AGENTS.md`.
 - **Caveman auto-activation.** Installed through `npx skills`, it does not get activation rules. Turn it on with `/caveman`.
 - **`cavecrew` subagents.** Written for Claude Code agents. On Pi and OpenCode, behavior depends on the subagent support you have. Untested.
 - **RTK.** The hook only rewrites shell commands. Built-in read and search tools bypass it on every harness. Hook support varies per harness.
@@ -61,3 +79,5 @@ Use the [suggested `AGENTS.md` block](../getting-started/setup.md#suggested-agen
 - https://opencode.ai/docs/skills (OpenCode)
 - https://pi.dev (Pi) and its package pages: [pi-cursor-sdk](https://pi.dev/packages/pi-cursor-sdk), [pi-provider-litellm](https://pi.dev/packages/pi-provider-litellm) and [pi-subagents](https://pi.dev/packages/pi-subagents)
 - `rtk init --help` (local, RTK)
+
+> Last verified: 2026-12-22 · Level: read · Basis: Superpowers removed from this page; other claims not rechecked

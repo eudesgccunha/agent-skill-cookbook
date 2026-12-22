@@ -102,6 +102,10 @@ Not part of the author's base setup. Added for people who build dashboards. Sour
   /plugin marketplace add abdiraimov-otabek/dashboard-design-skill
   /plugin install dashboard-design@dashboard-design-skill
   ```
+- **Local copy (the author's setup since 2026-12-22):** removes the sign-off and the unpinned install. Copy `skills/dashboard-design/` and `LICENSE` from the version you read into `~/.claude/skills/dashboard-design/`, delete the "Sign-off" section of `SKILL.md`, rewrite the Playwright line in `references/qa.md`, then run `claude plugin disable dashboard-design@dashboard-design-skill`. You get no automatic updates. The QA step can still create a throwaway account, so run it against a local dev server only.
+
+  > Last verified: 2026-12-22 · Level: read · Basis: edits made to a copy of 2.2.1 on Linux; the edited skill was not run on a task
+
 - **Scenario:** [Dashboard](../scenarios/dashboard.md).
 
 ## UI design (optional, third party)
